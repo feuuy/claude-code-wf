@@ -1,0 +1,12 @@
+---
+name: repo-setup
+description: One-time preparation of a GitHub repo for the wf workflow - settings, rulesets, CODEOWNERS, templates, version pinning. Use when preparing a new repo for the workflow.
+---
+
+1. Make the file changes yourself; send broad searches to `wf:explorer`. Show every change and each `gh api` command; obtain operator confirmation per group before applying with the admin account.
+2. Check the owner's plan: private-repo rulesets/protection require Pro, Team or Enterprise Cloud; GitHub Free lacks them. Configure where supported; otherwise use `wf:ship`'s merge gate and hooks against direct pushes.
+3. Set squash-only merges and head-branch deletion. Where supported, main ruleset: require PRs, 0 approvals, block force-push and deletion, no bypass actors. Use selective CI waiting (`wf:ship`) unless operator chooses required Jenkins checks. Shared repos: code-owner review, plus 1 approval if co-founder wants universal review; wait before merging. Solo repos: no code-owner requirement.
+4. Shared repos only: `v*` tag ruleset permitting only operator/co-founder creation. It cannot distinguish the operator from an agent using the operator's admin credentials. Propose payment/auth/migration/deploy paths, `package.json`, `pnpm-lock.yaml`, `Jenkinsfile`, `Dockerfile`, compose and `.github/` for `.github/CODEOWNERS`; obtain confirmation, assign operator/co-founder.
+5. Create `.github/pull_request_template.md`: what/why, verification, screenshots, links, risks. Ignore `.env*` except `.env.example`, build output, local tooling and `.claude/worktrees/` (`claude --worktree`) in `.gitignore`. Pin `packageManager` in `package.json`, Node in `.nvmrc` or `engines`. Add gitleaks config only for needed allowlists.
+6. CI is Jenkins only, for production projects (web apps, marketing websites): set it up with `wf:ci-jenkins` (a `Jenkinsfile` plus a multibranch job). Other repos get no CI. Never create `.github/workflows/` for CI. If a production repo already runs CI on Actions, propose the migration per `wf:ci-jenkins`.
+7. If existing code fails `pnpm exec prettier --check .`, report the failures and fix only those within the approved scope. If out-of-scope failures block required checks, report a scope blocker; `wf:ship`'s failing-check gate still applies. Ship CODEOWNERS, template, ignore, version and gitleaks files together in one `chore:` PR through `wf:verify`, `wf:review` when the size has one (`global/AGENTS.md`), `wf:ship`.

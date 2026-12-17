@@ -1,0 +1,38 @@
+{
+  "name": "wf",
+  "description": "Idea-to-production workflow skills, agents and guard hooks for Claude Code: scope, plan, design, build, verify, review, ship, tidy.",
+  "author": {
+    "name": "feuuy"
+  },
+  "userConfig": {
+    "jenkins_url": {
+      "type": "string",
+      "title": "Jenkins URL",
+      "description": "Optional. Controller URL, e.g. http://host:8080, no trailing slash. Leave empty without Jenkins; the jenkins MCP server then stays disconnected.",
+      "required": false
+    },
+    "jenkins_auth": {
+      "type": "string",
+      "title": "Jenkins Basic auth",
+      "description": "Optional. Base64 of agent:apitoken, without the Basic prefix.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "mcpServers": {
+    "jenkins": {
+      "type": "http",
+      "url": "${user_config.jenkins_url}/mcp-server/mcp",
+      "headers": {
+        "Authorization": "Basic ${user_config.jenkins_auth}"
+      }
+    },
+    "next-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "next-devtools-mcp@0.4.2"
+      ]
+    }
+  }
+}

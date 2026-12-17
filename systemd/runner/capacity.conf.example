@@ -1,0 +1,3 @@
+[Service]
+ExecStart=
+ExecStart=__HOME__/.local/bin/claude self-hosted-runner --environment-secret-file __HOME__/.config/claude/environment-secret --base-dir __HOME__/claude-runner --capacity 6 --health-port 8081 --health-host 127.0.0.1 --log-file __HOME__/.local/state/claude-runner/runner.log --exec-path __HOME__/.local/bin/wf-runner-claude

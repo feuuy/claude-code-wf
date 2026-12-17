@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-wf",
+  "owner": {
+    "name": "feuuy"
+  },
+  "plugins": [
+    {
+      "name": "wf",
+      "source": "./",
+      "description": "Idea-to-production workflow for TypeScript web projects on pnpm."
+    }
+  ],
+  "description": "wf: idea-to-production workflow for TypeScript web projects."
+}

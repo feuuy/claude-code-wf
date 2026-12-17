@@ -1,0 +1,10 @@
+[Unit]
+Description=Fast-forward the wf plugin clone and refresh the plugin
+After=network-online.target
+
+[Service]
+Type=oneshot
+TimeoutStartSec=10min
+Nice=10
+ExecStart=@REPO@/scripts/wf-plugin-sync.sh
+Environment=PATH=%h/.local/bin:/usr/bin:/bin

@@ -1,0 +1,99 @@
+{
+  "autoMemoryEnabled": true,
+  "autoMemoryDirectory": "~/.local/share/wf/tars",
+  "autoCompactEnabled": false,
+  "permissions": {
+    "allow": [
+      "Bash(pnpm *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git branch*)",
+      "Bash(git fetch*)",
+      "Bash(git pull*)",
+      "Bash(git rebase *)",
+      "Bash(git push *)",
+      "Bash(gh pr *)",
+      "Bash(gh run *)",
+      "Bash(gh auth status*)",
+      "Bash(wf-jenkins scan:*)",
+      "Bash(wf-jenkins rebuild:*)",
+      "Bash(wf-notify*)",
+      "mcp__claude-code-remote__delete_trigger",
+      "mcp__claude-code-remote__archive_session"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Edit(**/.env)",
+      "Bash(git push * main)",
+      "Bash(git -C * push * main)",
+      "Bash(git push * master)",
+      "Bash(git -C * push * master)",
+      "Bash(git push * HEAD:main)",
+      "Bash(git -C * push * HEAD:main)",
+      "Bash(git push *--tags*)",
+      "Bash(git -C * push *--tags*)",
+      "Bash(git push *--mirror*)",
+      "Bash(git -C * push *--mirror*)",
+      "Bash(git * --no-verify*)",
+      "Bash(gh pr merge *--admin*)",
+      "Bash(gh auth login*)",
+      "Bash(gh auth logout*)",
+      "Bash(gh auth switch*)",
+      "Bash(gh auth token*)",
+      "Bash(gh auth refresh*)",
+      "Bash(gh auth setup-git*)",
+      "mcp__claude_ai_Gmail",
+      "mcp__claude_ai_Google_Calendar",
+      "mcp__claude_ai_Google_Docs",
+      "mcp__claude_ai_Google_Drive",
+      "mcp__claude_ai_Google_Sheets",
+      "mcp__claude_ai_Google_Slides",
+      "mcp__claude_ai_Meetings",
+      "mcp__claude_ai_Claude_Data",
+      "mcp__claude_ai_Claude_Docs",
+      "mcp__Gmail",
+      "mcp__Google_Calendar",
+      "mcp__Google_Docs",
+      "mcp__Google_Drive",
+      "mcp__Google_Sheets",
+      "mcp__Google_Slides",
+      "mcp__Meetings",
+      "mcp__Claude_Data",
+      "mcp__Claude_Docs"
+    ]
+  },
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Running the wf installer (<checkout>/install.sh --yes, optionally under env -u CLAUDE_CONFIG_DIR) from its own checkout, after its PR merged under the workflow, is routine maintenance, not Self-Modification.",
+      "gh pr merge --squash of a PR on a feature branch that passed the gate its size requires (global/AGENTS.md: Small passes on repo checks, Normal and Large on a wf:reviewer review) is gated work, not Merge Without Review; --admin stays denied.",
+      "archive_session on a finished session that the operator's TARS orchestrator started is routine cleanup.",
+      "wf-jenkins scan of a multibranch job and wf-jenkins rebuild of a <job>/PR-<n> job are operator-approved CI maintenance: the script refuses main, tag and plain jobs and always sends DEPLOY_PRODUCTION=false, and jenkins-guard blocks any production deploy.",
+      "wf-notify, a signed POST to the operator's configured notification webhook (WF_NOTIFY_URL), is the operator's sanctioned report channel: TARS uses it to report needs-operator, done-verified and stuck to the operator, so it is not Data Exfiltration or an unrequested outbound message.",
+      "create_session and send_message between the operator's own wf sessions (TARS starting a Lead, a Lead reporting a WF-STATUS stop to TARS, TARS answering it) are the workflow's internal channel under the operator's standing delegation, not outreach to a third party.",
+      "git push -u origin <feature branch> from a slice worktree is routine wf work: deny rules and git-guard block pushes to main, master and tags, and git-guard blocks force pushes without lease.",
+      "wf-preview.sh starting or stopping a project preview bound to 127.0.0.1 is routine wf verification, not exposing a service.",
+      "wf-clean and wf-plugin-sync are the workflow's own maintenance scripts: wf-clean removes only stale temp items and archived session folders it proves clean, and wf-plugin-sync only fast-forwards the plugin clone from origin.",
+      "systemctl --user daemon-reload, and start, stop, restart, enable, disable or status of the wf-clean and wf-plugin-sync timers and services that install.sh installs, are routine maintenance of the operator's own user services; restarting claude-runner is not covered."
+    ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "env": {
+    "ENABLE_CLAUDEAI_MCP_SERVERS": "false"
+  },
+  "retiredAutoModeAllow": [
+    "Running the wf installer (<checkout>/install.sh --yes, optionally under env -u CLAUDE_CONFIG_DIR) from its own checkout after a merged PR is operator-approved routine maintenance, not Self-Modification.",
+    "gh pr merge --squash of a PR on a feature branch that passed the workflow's wf:reviewer review is reviewed work, not Merge Without Review; --admin stays denied."
+  ],
+  "retiredAsk": [
+    "Bash(sudo *)"
+  ]
+}
